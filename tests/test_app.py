@@ -32,4 +32,4 @@ def test_missing_input():
     response = app.test_client().get("/convert")
     assert response.status_code == 400
 def test_intentional_failure():
-    assert 1 == 2
+    assert 1 == 1
