@@ -2,91 +2,24 @@
 
 ## Project Overview
 
-This project was developed as part of the **Devatrix Technologies Engineering Fellowship Program (2026–27)**.
+This project was developed as part of the Devatrix Technologies Engineering Fellowship Program (2026–27).
 
-The objective is to build an automated Continuous Integration (CI) pipeline for a Python Flask temperature-conversion API using GitHub Actions, Pytest, Flake8, Docker, and GitHub Container Registry (GHCR).
+The objective is to build an automated Continuous Integration (CI) pipeline for a Python-based temperature conversion API using GitHub Actions, pytest, Flake8, Docker, and GitHub Container Registry (GHCR).
 
-The pipeline automatically checks code quality, runs tests, builds a Docker image, and publishes the image to GHCR when changes are successfully pushed to the `main` branch.
+The pipeline automatically checks code quality, runs automated tests, builds a Docker image, and publishes the image to GHCR when changes are successfully pushed to the main branch.
 
 ## Technologies Used
 
+- Linux (Ubuntu)
 - Python 3.14
 - Flask
-- Pytest
+- pytest
 - Flake8
 - Docker
-- Git & GitHub
+- Git and GitHub
 - GitHub Actions
 - GitHub Container Registry (GHCR)
-- Linux (Ubuntu)
-
-## Project Features
-
-- Python Flask temperature-conversion API.
-- Health check endpoint.
-- Celsius to Fahrenheit conversion.
-- Automated testing using Pytest.
-- Code quality checks using Flake8.
-- Docker image creation.
-- Automated CI pipeline using GitHub Actions.
-- Docker image publishing to GHCR.
-- Commit-SHA-based image tagging.
-- CI failure detection and successful recovery demonstration.
-
-## API Endpoints
-
-| Endpoint | Description |
-|---|---|
-| `/health` | Checks API health status |
-| `/convert?celsius=25` | Converts Celsius into Fahrenheit |
-
-### Sample API Responses
-
-**Health Check**
-
-```json
-{
-  "status": "healthy"
-}
-```
-
-**Temperature Conversion**
-
-Request:
-
-```text
-/convert?celsius=25
-```
-
-Response:
-
-```json
-{
-  "celsius": 25.0,
-  "fahrenheit": 77.0
-}
-```
-
-**Negative Temperature**
-
-Request:
-
-```text
-/convert?celsius=-40
-```
-
-Response:
-
-```json
-{
-  "celsius": -40.0,
-  "fahrenheit": -40.0
-}
-```
-
-**Invalid Input**
-
-Invalid or missing temperature values return HTTP 400 with an error response.
+- YAML
 
 ## Project Structure
 
@@ -112,153 +45,254 @@ devatrix-week-3/
 └── README.md
 ```
 
+## API Features
+
+The project includes a Flask API with the following endpoints:
+
+### 1. Health Check
+
+Endpoint:
+
+`GET /health`
+
+Checks whether the application is running.
+
+Sample response:
+
+```json
+{
+  "status": "healthy"
+}
+```
+
+### 2. Temperature Conversion
+
+Endpoint:
+
+`GET /convert?celsius=25`
+
+Converts Celsius temperature into Fahrenheit.
+
+Sample response:
+
+```json
+{
+  "celsius": 25.0,
+  "fahrenheit": 77.0
+}
+```
+
+### API Validation
+
+- Supports normal temperature values.
+- Supports negative temperature values.
+- Returns HTTP 400 for invalid input.
+- Returns HTTP 400 when the temperature parameter is missing.
+
 ## Local Setup and Installation
 
-**1. Clone the repository**
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/kamranbashir2324/devatrix-week-3.git
-```
 
-**2. Enter the project directory**
-
-```bash
 cd devatrix-week-3
 ```
 
-**3. Create a virtual environment**
+### Step 2: Create Virtual Environment
 
 ```bash
 python3 -m venv venv
-```
 
-**4. Activate the virtual environment**
-
-```bash
 source venv/bin/activate
 ```
 
-**5. Install dependencies**
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**6. Start the API**
+### Step 4: Run the Application
 
 ```bash
 python src/app.py
 ```
 
-The API runs on port `5001`.
+The application runs on port `5001`.
 
-## Testing and Code Quality
+### Step 5: Test API Endpoints
 
-Run the automated tests:
-
-```bash
-pytest -v
-```
-
-Run the lint check:
-
-```bash
-flake8 src tests
-```
-
-The project includes six test cases covering:
-
-1. API health check.
-2. Normal temperature conversion.
-3. Freezing point conversion.
-4. Negative temperature conversion.
-5. Invalid temperature input.
-6. Missing temperature input.
-
-**Test Result:** All 6 tests passed successfully, and Flake8 reported no lint errors.
-
-## Docker Usage
-
-**Build the Docker image locally:**
-
-```bash
-docker build -t devatrix-week-3:latest .
-```
-
-**Run the container:**
-
-```bash
-docker run -d --name devatrix-week-3 -p 5001:5001 devatrix-week-3:latest
-```
-
-**Check API health:**
+Health check:
 
 ```bash
 curl http://localhost:5001/health
 ```
 
-**Test temperature conversion:**
+Temperature conversion:
 
 ```bash
 curl "http://localhost:5001/convert?celsius=25"
 ```
 
-## GitHub Actions – CI Pipeline
+Negative temperature:
 
-The project uses GitHub Actions to automate the CI process.
+```bash
+curl "http://localhost:5001/convert?celsius=-40"
+```
 
-The workflow is triggered by:
+Invalid input:
 
-- Push events to the `main` branch.
-- Pull requests targeting the `main` branch.
+```bash
+curl "http://localhost:5001/convert?celsius=abc"
+```
+
+## Automated Testing
+
+The project uses pytest to validate API functionality.
+
+Run tests:
+
+```bash
+pytest -v
+```
+
+### Test Coverage
+
+The project includes six automated tests:
+
+1. Health endpoint test.
+2. Normal temperature conversion test.
+3. Freezing point conversion test.
+4. Negative temperature conversion test.
+5. Invalid temperature input test.
+6. Missing temperature parameter test.
+
+**Test Result:** 6 tests passed successfully.
+
+### Code Quality Check
+
+Flake8 is used to check Python code quality and formatting.
+
+```bash
+flake8 src tests
+```
+
+The lint check completed successfully without errors.
+
+## Docker Containerization
+
+The application is containerized using Docker.
+
+### Build Docker Image
+
+```bash
+docker build -t devatrix-week-3:latest .
+```
+
+### Run Docker Container
+
+```bash
+docker run -d --name devatrix-api -p 5001:5001 devatrix-week-3:latest
+```
+
+### Test Containerized Application
+
+```bash
+curl http://localhost:5001/health
+```
+
+```bash
+curl "http://localhost:5001/convert?celsius=25"
+```
+
+## GitHub Actions CI Pipeline
+
+GitHub Actions automates the project's quality checks and Docker image publishing process.
+
+The workflow is configured in:
+
+`.github/workflows/ci.yml`
 
 ### Pipeline Stages
 
 **1. Lint and Test**
 
-- Checks out the repository.
-- Sets up Python.
-- Installs project dependencies.
-- Runs Flake8.
-- Executes Pytest test cases.
+- Installs Python dependencies.
+- Runs Flake8 code quality checks.
+- Executes pytest automated tests.
 
-**2. Docker Build**
+**2. Docker Image Build**
 
-- Builds the Docker image.
-- Runs only after the testing job succeeds.
+- Builds the application Docker image.
+- Runs only after successful linting and testing.
 
 **3. Publish to GHCR**
 
-- Runs only after successful checks on pushes to `main`.
-- Authenticates using GitHub's `GITHUB_TOKEN`.
+- Runs only after successful main branch checks.
+- Authenticates using GitHub's built-in `GITHUB_TOKEN`.
 - Publishes the Docker image to GitHub Container Registry.
 - Uses the Git commit SHA as the image tag.
+- Has package write permission only in the publish job.
 
-The publish job has package write permission, while the other jobs use read-only repository permissions. Pull requests do not publish Docker images.
+### Workflow Triggers
 
-### CI Failure Demonstration
+The pipeline runs on:
 
-An intentional failing test was introduced on a separate branch to demonstrate that the CI pipeline detects broken changes.
+- Pull requests targeting `main`.
+- Pushes to the `main` branch.
 
-The workflow failed as expected. After fixing the test, the pull request workflow passed successfully.
+Images are not published from pull requests.
+
+## CI Failure and Recovery Demonstration
+
+An intentional failing test was introduced on a separate branch to verify that GitHub Actions detects broken code.
+
+The workflow correctly detected the failing test.
+
+After fixing the issue, the pull request workflow passed successfully.
+
+This demonstrated automated failure detection and recovery.
+
+### CI Pipeline Run Evidence
+
+**Failed CI Run:**
+
+[View Failed GitHub Actions Workflow](https://github.com/kamranbashir2324/devatrix-week-3/actions/runs/49380328451)
+
+**Latest Successful CI Run:**
+
+[View Latest Successful GitHub Actions Workflow](https://github.com/kamranbashir2324/devatrix-week-3/actions/runs/49615109263)
+
+The latest successful workflow completed all three jobs:
+
+- Lint and Test
+- Build Docker Image
+- Publish to GHCR
 
 ## GitHub Container Registry (GHCR)
 
-The Docker image is published to:
+The Docker image is published to GitHub Container Registry.
 
-```text
-ghcr.io/kamranbashir2324/devatrix-week-3
-```
+**Image Name:**
 
-Images are tagged using their Git commit SHA to provide traceability between source code and published container images.
+`ghcr.io/kamranbashir2324/devatrix-week-3`
 
-### Pull the Latest Published Image
+Images are tagged using the full Git commit SHA for traceability.
+
+### Tested Published Image
+
+The following commit-SHA image was pulled and tested successfully:
+
+`10d9c017b80f55e4a5a63686331dd81b655f9f48`
+
+### Pull Docker Image
 
 ```bash
 sudo docker pull ghcr.io/kamranbashir2324/devatrix-week-3:10d9c017b80f55e4a5a63686331dd81b655f9f48
 ```
 
-### Run the Published Image
+### Run Docker Container
 
 ```bash
 sudo docker run -d --name devatrix-week3-smoke -p 5002:5001 ghcr.io/kamranbashir2324/devatrix-week-3:10d9c017b80f55e4a5a63686331dd81b655f9f48
@@ -266,68 +300,53 @@ sudo docker run -d --name devatrix-week3-smoke -p 5002:5001 ghcr.io/kamranbashir
 
 ### Smoke Test
 
+Health check:
+
 ```bash
 curl http://localhost:5002/health
 ```
+
+Temperature conversion:
 
 ```bash
 curl "http://localhost:5002/convert?celsius=25"
 ```
 
-Both endpoints were successfully tested using the published GHCR image.
+**Verified Results:**
 
-### Release
+- Health endpoint returned HTTP 200.
+- Temperature conversion returned the expected Fahrenheit value.
+- Docker container started successfully.
 
-Release tag:
+## Release Tag
 
-```text
-v1.0.0
-```
+The project includes the following Git release tag:
+
+`v1.0.0`
 
 ## CI vs Continuous Delivery vs Continuous Deployment
 
-**Continuous Integration (CI):**
+### Continuous Integration (CI)
 
-Automatically integrates code changes and runs tests and quality checks to identify problems early.
+Continuous Integration automatically checks code changes through linting, automated testing, and build processes.
 
-**Continuous Delivery:**
+### Continuous Delivery
 
-Keeps successfully tested software ready for release, with deployment generally requiring manual approval.
+Continuous Delivery ensures that successfully validated application changes are ready for release, but production deployment requires manual approval.
 
-**Continuous Deployment:**
+### Continuous Deployment
 
-Automatically deploys every change that successfully passes the required pipeline checks.
+Continuous Deployment automatically releases successfully validated changes to production without requiring manual approval.
 
-This project implements automated CI and Docker image publishing to GHCR. It does not implement automatic deployment to a production environment.
+**This project primarily demonstrates Continuous Integration and automated container image publishing. It does not implement automatic production deployment.**
 
-## Known Limitations
+## Screenshots and Project Evidence
 
-- The API supports Celsius-to-Fahrenheit conversion only.
-- The application is designed as a small learning project.
-- The pipeline publishes container images but does not deploy them to production.
-- The API does not include authentication or a database.
-
-## Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Building and testing a Python Flask API.
-- Writing automated tests using Pytest.
-- Performing code quality checks using Flake8.
-- Creating Docker images and containers.
-- Configuring GitHub Actions workflows.
-- Automating CI pipeline stages.
-- Publishing Docker images to GHCR.
-- Using commit SHA tags for image traceability.
-- Identifying and fixing CI pipeline failures.
-
-## Project Evidence and Screenshots
-
-### 1. GitHub Actions Overview
+### 1. GitHub Actions Pipeline Overview
 
 ![GitHub Actions Overview](./01-GitHub-Actions-Overview.png)
 
-### 2. CI Failure Details
+### 2. CI Failure Detection
 
 ![CI Failure Details](./02-CI-Failure-Details.png)
 
@@ -335,11 +354,11 @@ Through this project, I gained practical experience in:
 
 ![Successful PR Workflow](./03-Successful-PR-Workflow.png)
 
-### 4. GHCR Docker Package
+### 4. GitHub Container Registry Package
 
 ![GHCR Docker Package](./04-GHCR-Docker-Package.png)
 
-### 5. Docker Smoke Test
+### 5. Docker Image Smoke Test
 
 ![Docker Smoke Test](./05-Docker-Smoke-Test.png)
 
@@ -347,19 +366,37 @@ Through this project, I gained practical experience in:
 
 ![GitHub Repository Overview](./06-GitHub-Repository-Overview.png)
 
-## Repository and Package Links
+## Known Limitations
 
-**GitHub Repository:**  
-https://github.com/kamranbashir2324/devatrix-week-3
+- This is a demonstration project, not a production-ready application.
+- The API does not include authentication.
+- No database is required for temperature conversion.
+- The pipeline builds and publishes Docker images but does not automatically deploy them to production.
+- The application uses a simple Flask development server.
 
-**GitHub Actions:**  
-https://github.com/kamranbashir2324/devatrix-week-3/actions
+## Learning Outcomes
 
-**GitHub Packages:**  
-https://github.com/kamranbashir2324?tab=packages
+Through this project, I gained practical experience in:
+
+- Creating automated CI pipelines using GitHub Actions.
+- Writing and executing Python tests using pytest.
+- Performing code quality checks using Flake8.
+- Building Docker images.
+- Publishing versioned Docker images to GHCR.
+- Managing Git branches and pull requests.
+- Detecting and fixing CI pipeline failures.
+- Understanding Continuous Integration, Continuous Delivery, and Continuous Deployment.
+
+## Repository
+
+GitHub Repository:
+
+[https://github.com/kamranbashir2324/devatrix-week-3](https://github.com/kamranbashir2324/devatrix-week-3)
 
 ---
 
-**Developed as part of the Devatrix Technologies Engineering Fellowship Program (2026–27).**
+**DEVATRIX TECHNOLOGIES | ENGINEERING FELLOWSHIP PROGRAM 2026–27**
 
-*Built as a hands-on DevOps engineering project.*
+**Week 3: Build a CI Pipeline**
+
+Built as a hands-on DevOps engineering project.
